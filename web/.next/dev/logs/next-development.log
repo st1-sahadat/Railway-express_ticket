@@ -1,11 +1,23 @@
-{"timestamp":"00:00:01.266","source":"Server","level":"LOG","message":""}
-{"timestamp":"00:00:03.043","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:04.351","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:05.141","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:05.623","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:05.868","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:06.140","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:00:06.435","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:44:50.692","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:44:51.397","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
-{"timestamp":"00:47:56.551","source":"Server","level":"LOG","message":"✓ Compiled in 99ms"}
+{"timestamp":"00:00:01.648","source":"Server","level":"LOG","message":""}
+{"timestamp":"00:00:04.717","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:01:54.346","source":"Server","level":"LOG","message":"✓ Compiled in 58ms"}
+{"timestamp":"00:01:57.660","source":"Server","level":"LOG","message":"✓ Compiled in 40ms"}
+{"timestamp":"00:09:02.828","source":"Server","level":"LOG","message":"✓ Compiled in 73ms"}
+{"timestamp":"00:09:04.162","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:09:09.130","source":"Server","level":"LOG","message":"✓ Compiled in 37ms"}
+{"timestamp":"00:09:11.622","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:12:28.487","source":"Server","level":"LOG","message":"✓ Compiled in 45ms"}
+{"timestamp":"00:12:28.588","source":"Browser","level":"ERROR","message":"Uncaught ReferenceError: Link is not defined\n    at eval (src/components/home/TrainSchedule.tsx:105:22)\n    at Array.map (<anonymous>)\n    at TrainSchedule (src/components/home/TrainSchedule.tsx:72:23)\n    at Set.forEach (<anonymous>)\n    at BookingSection (src/components/home/BookingSection.tsx:14:7)\n    at Page (src\\app\\page.tsx:11:7)\n  \u001b[90m103 |\u001b[0m                   </td>\n  \u001b[90m104 |\u001b[0m                   <td className=\u001b[32m\"px-4 py-4 text-right\"\u001b[0m>\n\u001b[31m\u001b[1m>\u001b[0m \u001b[90m105 |\u001b[0m                     <\u001b[33mLink\u001b[0m\n  \u001b[90m    |\u001b[0m                      \u001b[31m\u001b[1m^\u001b[0m\n  \u001b[90m106 |\u001b[0m                       href=\u001b[32m\"#book\"\u001b[0m\n  \u001b[90m107 |\u001b[0m                       className=\u001b[32m\"inline-flex items-center gap-...\u001b[0m\n  \u001b[90m108 |\u001b[0m                     >"}
+{"timestamp":"00:12:28.589","source":"Server","level":"ERROR","message":"[browser] \"\\u001b[31mUncaught ReferenceError: Link is not defined\\u001b[39m\\n\\u001b[31m    at eval (src/components/home/TrainSchedule.tsx:105:22)\\n    at Array.map (<anonymous>)\\n    at TrainSchedule (src/components/home/TrainSchedule.tsx:72:23)\\n    at Set.forEach (<anonymous>)\\n    at BookingSection (src/components/home/BookingSection.tsx:14:7)\\n    at Page (src\\\\app\\\\page.tsx:11:7)\\u001b[39m\\n  \\u001b[90m103 |\\u001b[0m                   </td>\\n  \\u001b[90m104 |\\u001b[0m                   <td className=\\u001b[32m\\\"px-4 py-4 text-right\\\"\\u001b[0m>\\n\\u001b[31m\\u001b[1m>\\u001b[0m \\u001b[90m105 |\\u001b[0m                     <\\u001b[33mLink\\u001b[0m\\n  \\u001b[90m    |\\u001b[0m                      \\u001b[31m\\u001b[1m^\\u001b[0m\\n  \\u001b[90m106 |\\u001b[0m                       href=\\u001b[32m\\\"#book\\\"\\u001b[0m\\n  \\u001b[90m107 |\\u001b[0m                       className=\\u001b[32m\\\"inline-flex items-center gap-...\\u001b[0m\\n  \\u001b[90m108 |\\u001b[0m                     >\""}
+{"timestamp":"00:12:30.260","source":"Server","level":"WARN","message":"⚠ Fast Refresh had to perform a full reload due to a runtime error."}
+{"timestamp":"00:12:30.371","source":"Server","level":"LOG","message":"✓ Compiled in 43ms"}
+{"timestamp":"00:12:30.388","source":"Browser","level":"ERROR","message":"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template). \n    at Set.forEach (<anonymous>) (<anonymous>)"}
+{"timestamp":"00:12:30.389","source":"Server","level":"ERROR","message":"[browser] \"Encountered a script tag while rendering React component. Scripts inside React components are never executed when rendering on the client. Consider using template tag instead (https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template).\" \"\\n\\u001b[31m    at Set.forEach (<anonymous>)\\u001b[39m\" \"\\u001b[2m(<anonymous>)\\u001b[22m\""}
+{"timestamp":"00:12:30.740","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:13:15.235","source":"Server","level":"LOG","message":"✓ Compiled in 44ms"}
+{"timestamp":"00:13:16.638","source":"Browser","level":"INFO","message":"Download the React DevTools for a better development experience: https://react.dev/link/react-devtools"}
+{"timestamp":"00:13:26.042","source":"Server","level":"LOG","message":"✓ Compiled in 26ms"}
+{"timestamp":"00:21:26.707","source":"Server","level":"LOG","message":"✓ Compiled in 40ms"}
+{"timestamp":"00:26:53.390","source":"Server","level":"LOG","message":"✓ Compiled in 44ms"}
+{"timestamp":"00:26:57.376","source":"Server","level":"LOG","message":"✓ Compiled in 60ms"}
+{"timestamp":"00:28:30.084","source":"Server","level":"LOG","message":"✓ Compiled in 60ms"}

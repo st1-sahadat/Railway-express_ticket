@@ -38,12 +38,12 @@ Two independent npm apps. There is no root `package.json` or workspace — insta
 
 - Next.js 16.4.6 differs from older Next versions. Read the bundled docs at `web/node_modules/next/dist/docs/` before changing routing, config, or caching behavior.
 - `web/AGENTS.md` contains a `next dev`-managed block (see `node_modules/next/dist/server/lib/generate-agent-files.js`) plus a user-authored homepage build brief below it. Leave both intact; `web/CLAUDE.md` only imports this file.
-- The homepage brief names `src/app`, `src/components`, `src/data`, `src/types`, but there is no `web/src` here. Create those directories at the `web/` root instead (`app/`, `components/`, `data/`, `types/`) so the `@/*` alias keeps resolving. The brief also says to install `lucide-react` and add no UI libraries — `lucide-react`, shadcn, and Base UI are already dependencies; don't add or remove packages for it.
-- `@/*` maps to `web/*`.
+- All custom web code lives under `web/src` (`src/app`, `src/components`, `src/data`, `src/types`, `src/lib`, `src/hooks`); no code folders at the `web/` root. `@/*` maps to `web/src/*`.
+- `lucide-react`, shadcn, and Base UI are already dependencies; don't add new UI libraries for the homepage work.
 - `cn` is re-exported from the npm package `cn` in `lib/utils.ts` — not from `clsx`/`tailwind-merge`.
 - shadcn is configured for the `base-nova` style with `@base-ui/react` primitives (not Radix). Add components with `npx shadcn@latest add <name>`.
 
 ## Repo gotchas
 
-- `web/.next/` (including dev caches) is **tracked in git**: both package `.gitignore` files ignore only `node_modules`. Running `next dev`/`next build` rewrites tracked files, and `web` typecheck writes an unignored `tsconfig.tsbuildinfo`. Never `git add -A`; stage only source files and don't commit `.next` changes.
+- `web/.next/` (including dev caches) is **tracked in git**: both package `.gitignore` files ignore only `node_modules`. Running `next dev`/`next build` rewrites tracked files, and `next-env.d.ts` flips its `.next/dev/types` ↔ `.next/types` imports between dev and build (typecheck's `tsconfig.tsbuildinfo` is ignored in `web/.gitignore`). Never `git add -A`; stage only source files and don't commit generated changes.
 - No CI workflows, no pre-commit hooks, no API lint/format config.
