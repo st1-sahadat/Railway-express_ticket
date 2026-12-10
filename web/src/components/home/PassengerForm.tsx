@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { User, Phone, Mail, MapPin, Ticket } from "lucide-react"
+import { Ticket } from "lucide-react"
 
 import type { ITrain } from "@/types/home"
 
