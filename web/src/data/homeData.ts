@@ -30,15 +30,15 @@ export const trainClasses = [
 ] as const
 
 export const navLinks: ILink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Book Ticket", href: "#book" },
-  { label: "Train Schedule", href: "#schedule" },
-  { label: "My Bookings", href: "#bookings" },
+  { label: "Home", href: "/#home" },
+  { label: "Book Ticket", href: "/#book" },
+  { label: "Train Schedule", href: "/#schedule" },
+  { label: "My Bookings", href: "/#bookings" },
 ]
 
 export const topBarLinks: ILink[] = [
-  { label: "Train Schedule", href: "#schedule" },
-  { label: "Contact", href: "#contact" },
+  { label: "Train Schedule", href: "/#schedule" },
+  { label: "Contact", href: "/#contact" },
 ]
 
 export const stats: IStat[] = [
@@ -62,8 +62,7 @@ export const features: IFeature[] = [
   },
   {
     title: "Secure & Reliable",
-    description:
-      "100% secure payments and reliable service, SSL encryption.",
+    description: "100% secure payments and reliable service, SSL encryption.",
     icon: "shield",
   },
 ]
@@ -158,7 +157,8 @@ export const trains: ITrain[] = [
 export const steps: IStep[] = [
   {
     title: "Search Train",
-    description: "Choose your route, travel date and class to find the right train.",
+    description:
+      "Choose your route, travel date and class to find the right train.",
   },
   {
     title: "Choose Your Seat",
@@ -172,20 +172,20 @@ export const steps: IStep[] = [
 ]
 
 export const quickLinks: ILink[] = [
-  { label: "Home", href: "#home" },
-  { label: "Book Ticket", href: "#book" },
-  { label: "Train Schedule", href: "#schedule" },
-  { label: "Fare List", href: "#fares" },
-  { label: "Station List", href: "#stations" },
-  { label: "FAQs", href: "#faqs" },
+  { label: "Home", href: "/#home" },
+  { label: "Book Ticket", href: "/#book" },
+  { label: "Train Schedule", href: "/#schedule" },
+  { label: "Fare List", href: "/#fares" },
+  { label: "Station List", href: "/#stations" },
+  { label: "FAQs", href: "/#faqs" },
 ]
 
 export const supportLinks: ILink[] = [
-  { label: "Help Center", href: "#help" },
-  { label: "Contact Us", href: "#contact" },
-  { label: "Terms & Conditions", href: "#terms" },
-  { label: "Privacy Policy", href: "#privacy" },
-  { label: "Refund Policy", href: "#refund" },
+  { label: "Help Center", href: "/#help" },
+  { label: "Contact Us", href: "/#contact" },
+  { label: "Terms & Conditions", href: "/#terms" },
+  { label: "Privacy Policy", href: "/#privacy" },
+  { label: "Refund Policy", href: "/#refund" },
 ]
 
 export const contactInfo: IContactInfo = {

@@ -36,7 +36,7 @@ export default function Footer() {
     <footer id="contact" className="scroll-mt-20 bg-green-950 text-green-100">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
-          <Link href="#home" className="flex items-center gap-3">
+          <Link href="/#home" className="flex items-center gap-3">
             <span className="flex size-10 items-center justify-center rounded-full bg-green-800 text-white">
               <TrainFront className="size-5" aria-hidden="true" />
             </span>
@@ -101,7 +101,10 @@ export default function Footer() {
             </li>
             <li className="flex items-start gap-2.5">
               <Mail className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              <Link href={`mailto:${contactInfo.email}`} className="hover:text-white">
+              <Link
+                href={`mailto:${contactInfo.email}`}
+                className="hover:text-white"
+              >
                 {contactInfo.email}
               </Link>
             </li>

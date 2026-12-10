@@ -1,8 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { Ticket } from "lucide-react"
+import Link from "next/link"
+import { Loader2, LockKeyhole, LogIn, Ticket, UserPlus } from "lucide-react"
 
+import { useSession } from "@/lib/auth-client"
 import type { ITrain } from "@/types/home"
 
 export interface PassengerInfo {
@@ -14,20 +16,35 @@ export interface PassengerInfo {
   emergencyContact: string
 }
 
-export default function PassengerForm({
-  train,
-}: {
-  train: ITrain | null
-}) {
-  const [form, setForm] = useState<Partial<PassengerInfo>>({
-    fullName: "",
-    email: "",
-    phone: "",
-    address: "",
-    passengerCount: 1,
-    emergencyContact: "",
-  })
+const emptyForm: Partial<PassengerInfo> = {
+  fullName: "",
+  email: "",
+  phone: "",
+  address: "",
+  passengerCount: 1,
+  emergencyContact: "",
+}
 
+function TrainSummary({ train }: { train: ITrain }) {
+  return (
+    <div className="mb-6 rounded-xl bg-green-50 px-4 pb-4">
+      <div className="flex items-center gap-2">
+        <Ticket className="size-4 text-green-600" aria-hidden="true" />
+        <span className="text-sm font-medium text-green-800">
+          Booking for {train.name} (No. {train.no})
+        </span>
+      </div>
+      <p className="text-xs text-green-500">
+        {train.depart} - {train.arrive} · {train.duration} · Class:{" "}
+        {train.className} · Fare: ৳{train.fare}
+      </p>
+    </div>
+  )
+}
+
+export default function PassengerForm({ train }: { train: ITrain | null }) {
+  const { data: session, isPending } = useSession()
+  const [form, setForm] = useState<Partial<PassengerInfo>>(emptyForm)
   const [submitted, setSubmitted] = useState(false)
 
   function handleInputChange(
@@ -37,63 +54,100 @@ export default function PassengerForm({
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
-  function handleSelectChange(
-    e: React.ChangeEvent<HTMLSelectElement>
-  ) {
+  function handleSelectChange(e: React.ChangeEvent<HTMLSelectElement>) {
     const { name, value } = e.target
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
-    const passengerInfo: PassengerInfo = {
-      fullName: form.fullName || "",
-      email: form.email || "",
-      phone: form.phone || "",
-      address: form.address || "",
-      passengerCount: form.passengerCount || 1,
-      emergencyContact: form.emergencyContact || "",
-    }
     setSubmitted(true)
     // Reset form after a short delay
     setTimeout(() => {
-      setForm({
-        fullName: "",
-        email: "",
-        phone: "",
-        address: "",
-        passengerCount: 1,
-        emergencyContact: "",
-      })
+      setForm(emptyForm)
     }, 3000)
   }
 
-  return (
-    <section id="book" className="max-w-3xl mx-auto py-12">
-      <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-2xl shadow-green-950/20">
-        {train ? (
-          <div className="mb-6 px-4 pb-4 bg-green-50 rounded-xl">
-            <div className="flex items-center gap-2">
-              <Ticket className="size-4 text-green-600" aria-hidden="true" />
-              <span className="text-sm font-medium text-green-800">
-                Booking for {train.name} (No. {train.no})
-              </span>
-            </div>
-            <p className="text-xs text-green-500">
-              {train.depart} - {train.arrive} · {train.duration} · 
-              Class: {train.className} · Fare: ৳{train.fare}
-            </p>
+  if (isPending) {
+    return (
+      <section id="book" className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <div className="flex items-center justify-center gap-2 rounded-2xl bg-white p-10 text-sm text-gray-500 shadow-2xl shadow-green-950/20">
+          <Loader2 className="size-4 animate-spin" aria-hidden="true" />
+          Checking your session…
+        </div>
+      </section>
+    )
+  }
+
+  // Booking is only possible for signed-in passengers, so send guests to the
+  // sign-up page instead of showing a form that cannot be completed.
+  if (!session) {
+    return (
+      <section id="book" className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+        <div className="rounded-2xl bg-white p-8 text-center shadow-2xl shadow-green-950/20 sm:p-10">
+          {train && <TrainSummary train={train} />}
+
+          <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-green-100 text-green-800">
+            <LockKeyhole className="size-7" aria-hidden="true" />
+          </span>
+
+          <h2 className="mt-5 text-2xl font-bold tracking-tight text-green-950">
+            Sign in to book your ticket
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-gray-600">
+            Passenger details and payments are only available to registered
+            passengers. Create a free account to continue with this booking.
+          </p>
+
+          <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+            <Link
+              href="/signup"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-green-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
+            >
+              <UserPlus className="size-4" aria-hidden="true" />
+              Create free account
+            </Link>
+            <Link
+              href="/signin"
+              className="inline-flex items-center justify-center gap-2 rounded-lg border border-green-200 px-5 py-3 text-sm font-semibold text-green-800 transition-colors hover:bg-green-50"
+            >
+              <LogIn className="size-4" aria-hidden="true" />I already have an
+              account
+            </Link>
           </div>
+
+          <p className="mt-5 text-xs text-gray-500">
+            Your account is stored securely in our MongoDB database.
+          </p>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section id="book" className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <div className="rounded-2xl bg-white p-8 shadow-2xl shadow-green-950/20 sm:p-10">
+        {train ? (
+          <TrainSummary train={train} />
         ) : (
-          <p className="text-center text-gray-500 mb-6">Select a train to proceed with booking</p>
+          <p className="mb-6 text-center text-gray-500">
+            Select a train to proceed with booking
+          </p>
         )}
 
+        <p className="mb-4 text-xs text-gray-500">
+          Signed in as{" "}
+          <span className="font-semibold text-green-900">
+            {session.user.email}
+          </span>
+        </p>
+
         <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="full-name"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Full Name
               </label>
@@ -115,7 +169,7 @@ export default function PassengerForm({
             <div>
               <label
                 htmlFor="email"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Email
               </label>
@@ -137,7 +191,7 @@ export default function PassengerForm({
             <div>
               <label
                 htmlFor="phone"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Phone
               </label>
@@ -159,7 +213,7 @@ export default function PassengerForm({
             <div>
               <label
                 htmlFor="address"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Address
               </label>
@@ -178,11 +232,11 @@ export default function PassengerForm({
             </div>
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4">
+          <div className="grid gap-4 sm:grid-cols-2">
             <div>
               <label
                 htmlFor="passenger-count"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Number of Passengers
               </label>
@@ -205,7 +259,7 @@ export default function PassengerForm({
             <div>
               <label
                 htmlFor="emergency-contact"
-                className="block text-sm font-medium text-gray-700 mb-1.5"
+                className="mb-1.5 block text-sm font-medium text-gray-700"
               >
                 Emergency Contact
               </label>
@@ -228,7 +282,7 @@ export default function PassengerForm({
             type="submit"
             className="w-full rounded-lg bg-green-800 px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-green-700"
           >
-            <Ticket className="size-4 me-2 inline-block" aria-hidden="true" />
+            <Ticket className="me-2 inline-block size-4" aria-hidden="true" />
             {submitted ? "Submitted!" : "Proceed to Payment"}
           </button>
         </form>
@@ -239,7 +293,8 @@ export default function PassengerForm({
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-green-50 px-3 py-2 text-sm font-medium text-green-800"
           >
             <Ticket className="size-4" aria-hidden="true" />
-            Submitted! Your booking request has been received. Please proceed to payment.
+            Submitted! Your booking request has been received. Please proceed to
+            payment.
           </p>
         )}
       </div>

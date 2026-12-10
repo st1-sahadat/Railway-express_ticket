@@ -1,21 +1,31 @@
-import { betterAuth } from "better-auth";
-import { MongoClient } from "mongodb";
-import { mongodbAdapter } from "@better-auth/mongo-adapter";
+import { betterAuth } from "better-auth"
+import { mongodbAdapter } from "@better-auth/mongo-adapter"
+import { MongoClient } from "mongodb"
 
-const client = new MongoClient(`mongodb://${process.env.DB_USER}:${process.env.DB_PASSWORD}@ac-ihuorhv-shard-00-00.eic1loz.mongodb.net:27017,ac-ihuorhv-shard-00-01.eic1loz.mongodb.net:27017,ac-ihuorhv-shard-00-02.eic1loz.mongodb.net:27017/?ssl=true&replicaSet=atlas-1jcxjg-shard-0&authSource=admin`);
-const db = client.db();
+const client = new MongoClient(
+  `mongodb://${process.env.DB_USER}:${process.env.DB_PASSWORD}@ac-ihuorhv-shard-00-00.eic1loz.mongodb.net:27017,ac-ihuorhv-shard-00-01.eic1loz.mongodb.net:27017,ac-ihuorhv-shard-00-02.eic1loz.mongodb.net:27017/?ssl=true&replicaSet=atlas-1jcxjg-shard-0&authSource=admin`
+)
+// Same database the Express API uses, so users and bookings share one cluster.
+const db = client.db("railwayDB")
+
+const githubClientId = process.env.GITHUB_CLIENT_ID
+const githubClientSecret = process.env.GITHUB_CLIENT_SECRET
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, {
     client,
   }),
-  emailAndPassword: { 
-    enabled: true, 
-  }, 
-  socialProviders: { 
-    github: { 
-      clientId: process.env.GITHUB_CLIENT_ID as string, 
-      clientSecret: process.env.GITHUB_CLIENT_SECRET as string, 
-    }, 
-  }, 
-});
+  emailAndPassword: {
+    enabled: true,
+    minPasswordLength: 8,
+  },
+  socialProviders:
+    githubClientId && githubClientSecret
+      ? {
+          github: {
+            clientId: githubClientId,
+            clientSecret: githubClientSecret,
+          },
+        }
+      : undefined,
+})
